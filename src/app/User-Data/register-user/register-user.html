@@ -1,0 +1,108 @@
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label>Name :</label>
+    <input formControlName="name" />
+    <span *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched">
+      Name is Required(min 3 chars)
+    </span>
+  </div>
+  <div>
+    <label>Phone:</label>
+    <input formControlName="phone" />
+    <span *ngIf="userForm.get('phone')?.invalid && userForm.get('phone')?.touched">
+      Phone Must be 10 Digits
+    </span>
+  </div>
+  <div>
+    <label>Email:</label>
+    <input formControlName="email" type="email" />
+    <span *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+      invalid email
+    </span>
+  </div>
+  <div>
+    <label>Password:</label>
+    <input formControlName="password" type="password" />
+    <span *ngIf="userForm.get('password')?.invalid && userForm.get('password')?.touched">
+      Password Must be at least 6 characters
+    </span>
+  </div>
+  <div>
+    <label>Gender:</label>
+    <select formControlName="gender">
+      <option value="">Select</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+      <span *ngIf="userForm.get('gender')?.invalid && userForm.get('gender')?.touched">
+      Gender is required
+    </span>
+  </div>
+
+  <div>
+    <label>Address</label>
+    <input formControlName="address" />
+    <span *ngIf="userForm.get('address')?.invalid && userForm.get('address')?.touched">
+      Address is required (min 10 chars)
+    </span>
+  </div>
+
+  <div>
+    <label>Salary:</label>
+    <input formControlName="salary" type="number" />
+    <span *ngIf="userForm.get('salary')?.invalid && userForm.get('salary')?.touched">
+      Salary is required (min 1000)
+    </span>
+  </div>
+
+  <div>
+    <label>Launguage:</label><br>
+    <div *ngFor="let lang of languages">
+      <input type="checkbox" [value]="lang" (change)="onLanguageChange($event)" />
+      {{lang}}
+    </div>
+  </div>
+  <div>
+    <label>Department:</label>
+    <select formControlName="department">
+      <option value="">--Select Department --</option>
+      <option *ngFor="let dept of departments" [value]="dept">
+        {{dept}}
+      </option>
+    </select>
+     <span *ngIf="userForm.get('department')?.invalid && userForm.get('department')?.touched">
+      Department is required
+    </span>
+  </div>
+
+  <div>
+    <label>Office Location:</label>
+    <select formControlName="LocationId">
+      <option value="">Select Office Location</option>
+      <option *ngFor="let office of OfficeLocationAPI" [value]="office.locationId">
+        {{ office.locationName }}
+      </option>
+    </select>
+     <span *ngIf="userForm.get('location')?.invalid && userForm.get('location')?.touched">
+      Office location is required
+    </span>
+     <!-- Loading indicator -->
+     
+
+  </div>
+  <div>
+    <label>Habbits:</label><br />
+    <div *ngFor="let habit of HabbitAPI">
+      <input type="checkbox" [value]="habit.habbitId" (change)="onHabbitChange($event)" />
+      {{ habit.habitName }}
+    </div>
+ 
+  </div>
+
+<div>
+    <label>Photo:</label>
+    <input type="file" (change)="onFileSelected($event)" />
+  </div>
+
+ <button type="submit">Register</button>
+</form>
